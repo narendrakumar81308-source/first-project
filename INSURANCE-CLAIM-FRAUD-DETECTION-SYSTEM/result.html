@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Fraud Analysis Result - {{ prediction }}{% endblock %}
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card prediction-card">
+                <div class="card-header bg-{{ risk_color }} text-white">
+                    <h3 class="card-title mb-0"><i class="fas fa-chart-line"></i> Fraud Analysis Result</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6 text-center">
+                            <div class="alert alert-{{ risk_color }} mb-4" role="alert">
+                                {% if prediction == "FRAUD" %}
+                                <i class="fas fa-exclamation-triangle fa-2x mb-2"></i>
+                                {% else %}
+                                <i class="fas fa-check-circle fa-2x mb-2"></i>
+                                {% endif %}
+                                <h2>{{ prediction }}</h2>
+                                <h4>{{ risk_level }}</h4>
+                            </div>
+
+                            <div class="mb-4">
+                                <h5>Fraud Probability</h5>
+                                <div class="progress mb-2" style="height: 40px;">
+                                    <div class="progress-bar bg-{{ risk_color }}" role="progressbar" 
+                                         style="width: {{ probability }}%" 
+                                         aria-valuenow="{{ probability }}" 
+                                         aria-valuemin="0" aria-valuemax="100">
+                                        <strong>{{ "%.1f"|format(probability) }}%</strong>
+                                    </div>
+                                </div>
+                                <small class="text-muted">Threshold: 50% for fraud classification</small>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h5><i class="fas fa-info-circle"></i> Claim Details</h5>
+                            <table class="table table-sm">
+                                <tr><td><strong>Policy Type:</strong></td><td>{{ input_data.policy_type }}</td></tr>
+                                <tr><td><strong>Claim Amount:</strong></td><td>${{ input_data.claim_amount }}</td></tr>
+                                <tr><td><strong>Premium Amount:</strong></td><td>${{ input_data.premium_amount }}</td></tr>
+                                <tr><td><strong>Previous Claims:</strong></td><td>{{ input_data.previous_claims }}</td></tr>
+                                <tr><td><strong>Days Since Policy:</strong></td><td>{{ input_data.days_since_policy }}</td></tr>
+                                <tr><td><strong>Customer Age:</strong></td><td>{{ input_data.customer_age }}</td></tr>
+                                <tr><td><strong>Claim-to-Premium Ratio:</strong></td><td>{{ "%.2f"|format(input_data.claim_amount|float / input_data.premium_amount|float) }}</td></tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    {% if probability > 50 %}
+                    <div class="alert alert-warning mt-4">
+                        <h5><i class="fas fa-exclamation-triangle"></i> High Risk - Recommended Actions:</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check"></i> Assign to Special Investigation Unit (SIU)</li>
+                                    <li><i class="fas fa-check"></i> Request additional documentation</li>
+                                    <li><i class="fas fa-check"></i> Verify accident description and circumstances</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check"></i> Check for patterns with similar claims</li>
+                                    <li><i class="fas fa-check"></i> Interview witnesses and involved parties</li>
+                                    <li><i class="fas fa-check"></i> Review customer claim history</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    {% elif probability > 30 %}
+                    <div class="alert alert-info mt-4">
+                        <h5><i class="fas fa-info-circle"></i> Medium Risk - Additional Verification:</h5>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check"></i> Standard documentation review required</li>
+                            <li><i class="fas fa-check"></i> Automated verification checks</li>
+                            <li><i class="fas fa-check"></i> Monitor for similar patterns</li>
+                        </ul>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-success mt-4">
+                        <h5><i class="fas fa-check-circle"></i> Low Risk Claim</h5>
+                        <p class="mb-0">This claim appears legitimate based on our AI analysis. Standard processing recommended with routine verification.</p>
+                    </div>
+                    {% endif %}
+
+                    <div class="text-center mt-4">
+                        <a href="/" class="btn btn-primary me-2"><i class="fas fa-plus"></i> Analyze Another Claim</a>
+                        <button class="btn btn-secondary" onclick="window.print()"><i class="fas fa-print"></i> Print Report</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

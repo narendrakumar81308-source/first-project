@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4"><i class="fas fa-shield-alt"></i> Insurance Fraud Detection</h1>
+        <p class="lead">AI-powered fraud detection using advanced machine learning algorithms</p>
+        <p class="mb-0">Achieving 81.9% recall rate with explainable AI insights</p>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card prediction-card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0"><i class="fas fa-search"></i> Submit Insurance Claim for Analysis</h3>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="/predict" id="fraudForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5 class="text-primary"><i class="fas fa-file-contract"></i> Policy Information</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Policy Type</label>
+                                    <select name="policy_type" class="form-select" required>
+                                        <option value="Auto">Auto Insurance</option>
+                                        <option value="Home">Home Insurance</option>
+                                        <option value="Health">Health Insurance</option>
+                                        <option value="Life">Life Insurance</option>
+                                        <option value="Travel">Travel Insurance</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Premium Amount ($)</label>
+                                    <input type="number" name="premium_amount" class="form-control" min="100" max="50000" value="1000" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Days Since Policy Issue</label>
+                                    <input type="number" name="days_since_policy" class="form-control" min="1" max="3650" value="30" required>
+                                    <div class="form-text">Claims within 30 days are higher risk</div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <h5 class="text-primary"><i class="fas fa-clipboard-list"></i> Claim Information</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Claim Amount ($)</label>
+                                    <input type="number" name="claim_amount" class="form-control" min="1" max="100000" value="2000" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Previous Claims Count</label>
+                                    <input type="number" name="previous_claims" class="form-control" min="0" max="20" value="0" required>
+                                    <div class="form-text">High number of previous claims increases risk</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Claim Filed on Weekend?</label>
+                                    <select name="claim_weekend" class="form-select">
+                                        <option value="no">No</option>
+                                        <option value="yes">Yes</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h5 class="text-primary"><i class="fas fa-user"></i> Customer Information</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Customer Age</label>
+                                    <input type="number" name="customer_age" class="form-control" min="18" max="100" value="35" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Region</label>
+                                    <select name="region" class="form-select">
+                                        <option value="North">North</option>
+                                        <option value="South">South</option>
+                                        <option value="East">East</option>
+                                        <option value="West">West</option>
+                                        <option value="Central">Central</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Income Group</label>
+                                    <select name="income_group" class="form-select">
+                                        <option value="Low">Low Income</option>
+                                        <option value="Medium" selected>Medium Income</option>
+                                        <option value="High">High Income</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <h5 class="text-primary"><i class="fas fa-exclamation-triangle"></i> Risk Factors</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">High Risk Region?</label>
+                                    <select name="high_risk_region" class="form-select">
+                                        <option value="no">No</option>
+                                        <option value="yes">Yes</option>
+                                    </select>
+                                </div>
+                                <div class="alert alert-info">
+                                    <small><i class="fas fa-info-circle"></i> 
+                                    The AI model analyzes 70+ features including text patterns, claim ratios, and historical data to detect fraud patterns.</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">
+                                <i class="fas fa-search"></i> Analyze Claim for Fraud
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mt-5 text-center">
+        <div class="col-md-3 mb-4">
+            <div class="card feature-card h-100">
+                <div class="card-body">
+                    <i class="fas fa-robot fa-3x text-primary mb-3"></i>
+                    <h4>AI-Powered</h4>
+                    <p>Advanced machine learning with Logistic Regression, XGBoost, and ensemble methods</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card feature-card h-100">
+                <div class="card-body">
+                    <i class="fas fa-bullseye fa-3x text-success mb-3"></i>
+                    <h4>High Accuracy</h4>
+                    <p>81.9% recall rate in catching fraudulent claims with 94.5% AUC score</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card feature-card h-100">
+                <div class="card-body">
+                    <i class="fas fa-eye fa-3x text-info mb-3"></i>
+                    <h4>Explainable AI</h4>
+                    <p>SHAP and LIME provide clear explanations for every fraud prediction</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card feature-card h-100">
+                <div class="card-body">
+                    <i class="fas fa-clock fa-3x text-warning mb-3"></i>
+                    <h4>Real-Time</h4>
+                    <p>Instant fraud scoring with immediate risk assessment and recommendations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('fraudForm').addEventListener('submit', function(e) {
+    const button = this.querySelector('button[type="submit"]');
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+    button.disabled = true;
+});
+</script>
+{% endblock %}

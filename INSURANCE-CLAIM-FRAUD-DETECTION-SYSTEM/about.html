@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}About - Insurance Fraud Detection{% endblock %}
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <h1 class="text-center mb-4"><i class="fas fa-info-circle"></i> About Our Fraud Detection System</h1>
+
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">How It Works</h4>
+                </div>
+                <div class="card-body">
+                    <p>Our AI-powered insurance fraud detection system uses advanced machine learning algorithms to analyze insurance claims and identify potentially fraudulent activities. The system processes over 70 different features including:</p>
+                    <ul>
+                        <li>Claim and policy information</li>
+                        <li>Customer demographics and history</li>
+                        <li>Text analysis of accident descriptions</li>
+                        <li>Temporal patterns and risk factors</li>
+                        <li>Historical claim patterns</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0">Model Performance</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li><strong>AUC Score:</strong> 94.54%</li>
+                                <li><strong>Recall:</strong> 81.87%</li>
+                                <li><strong>Precision:</strong> 66.50%</li>
+                                <li><strong>F1-Score:</strong> 73.39%</li>
+                            </ul>
+                            <small class="text-muted">Catches 82% of fraudulent claims while maintaining reasonable precision.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0">Technology Stack</h5>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li><i class="fab fa-python"></i> Python & scikit-learn</li>
+                                <li><i class="fas fa-brain"></i> Logistic Regression with SMOTE</li>
+                                <li><i class="fas fa-chart-line"></i> SHAP & LIME for explainability</li>
+                                <li><i class="fas fa-server"></i> Flask web framework</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0">Key Features</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Real-time fraud probability scoring</li>
+                                <li>Explainable AI predictions</li>
+                                <li>Multiple machine learning models</li>
+                                <li>Text analysis capabilities</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul>
+                                <li>RESTful API for integration</li>
+                                <li>Risk level categorization</li>
+                                <li>Actionable recommendations</li>
+                                <li>Responsive web interface</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

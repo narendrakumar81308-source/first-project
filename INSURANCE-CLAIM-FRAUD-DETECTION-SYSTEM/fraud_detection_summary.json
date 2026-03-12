@@ -1,0 +1,20 @@
+{
+  "model_used": "Logistic Regression",
+  "recall": 0.81875,
+  "precision": 0.6649746192893401,
+  "f1_score": 0.7338935574229691,
+  "false_negative_rate": 0.18125,
+  "top_fraud_indicators": [
+    "previous_claims",
+    "claim_amount",
+    "claim_to_premium_ratio",
+    "days_since_policy_issue",
+    "text_features"
+  ],
+  "business_recommendations": [
+    "Deploy Logistic Regression for high recall",
+    "Use SHAP/LIME for case-by-case explanations",
+    "Focus investigation on high-risk features",
+    "Monitor claims with suspicious text patterns"
+  ]
+}
